@@ -2,7 +2,7 @@
   "buildCommand": "npx expo export --platform web --output-dir dist",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://expense-automation-production.up.railway.app/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://finance-api.hagerstone.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

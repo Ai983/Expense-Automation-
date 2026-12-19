@@ -1,9 +1,8 @@
-name: Keep Railway backend warm
+name: Backend health check
 
-# Railway can idle the backend after inactivity. A cold start adds several
-# seconds, which is fatal to logins on slow site connections (the request
-# times out and the app shows a connectivity error). Pinging /health on a
-# schedule keeps the service warm so logins stay fast.
+# The backend runs on our own server (finance-api.hagerstone.com) since 19 Dec 2026
+# and does not idle, so this is no longer a warm-up. It stays as an outside health
+# check: if /health fails three times in a row the run fails and GitHub notifies.
 
 on:
   schedule:
@@ -16,7 +15,7 @@ jobs:
     steps:
       - name: Ping backend /health
         run: |
-          URL="https://expense-automation-production.up.railway.app/health"
+          URL="https://finance-api.hagerstone.com/health"
           for i in 1 2 3; do
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$URL") || code=000
             echo "attempt $i -> HTTP $code"
